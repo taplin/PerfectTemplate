@@ -2,6 +2,7 @@ import Foundation
 import PerfectNIO
 import PerfectCRUD
 import PerfectMySQL
+import PerfectLogger
 
 /// All routes under /api
 ///
@@ -38,7 +39,15 @@ func apiRoutes() throws -> Routes<HTTPRequest, HTTPOutput> {
             body: input.body,
             createdAt: ISO8601DateFormatter().string(from: Date())
         )
-        try makeDB().table(Post.self).insert(post)
+        // The returned event id correlates every subsequent log line for this request.
+        let eid = LogFile.info("creating post \"\(post.title)\"")
+        do {
+            try makeDB().table(Post.self).insert(post)
+        } catch {
+            LogFile.error("failed to create post: \(error)", eventid: eid)
+            throw error
+        }
+        LogFile.info("created post id=\(post.id)", eventid: eid)
         // Return 201 Created with the new post.
         return try JSONOutput(post, head: HTTPHead(status: .created, headers: HTTPHeaders()))
     }
@@ -49,6 +58,7 @@ func apiRoutes() throws -> Routes<HTTPRequest, HTTPOutput> {
     let getPost = root().GET.api.posts.wild { _, id -> HTTPOutput in
         let db = try makeDB()
         guard let post = try db.table(Post.self).where(\Post.id == id).select().map({ $0 }).first else {
+            LogFile.warning("post not found id=\(id)")
             throw ErrorOutput(status: .notFound, description: "No post with id: \(id)")
         }
         return try JSONOutput(post)
@@ -73,7 +83,13 @@ func apiRoutes() throws -> Routes<HTTPRequest, HTTPOutput> {
         }
 
     let deletePost = root().DELETE.api.posts.wild { _, id -> HTTPOutput in
-        try makeDB().table(Post.self).where(\Post.id == id).delete()
+        do {
+            try makeDB().table(Post.self).where(\Post.id == id).delete()
+        } catch {
+            LogFile.error("failed to delete post id=\(id): \(error)")
+            throw error
+        }
+        LogFile.info("deleted post id=\(id)")
         return try JSONOutput(["deleted": id])
     }
     let dbSetup = root().GET.api.dbsetup.map { _ -> HTTPOutput in

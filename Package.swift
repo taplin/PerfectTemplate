@@ -13,6 +13,7 @@ let package = Package(
         .package(path: "../Perfect-NIO"),
         .package(path: "../Perfect-CRUD"),
         .package(path: "../Perfect-MySQL"),
+        .package(path: "../Perfect-Logger"),
     ],
     targets: [
         .executableTarget(
@@ -22,6 +23,7 @@ let package = Package(
                 .product(name: "PerfectNIOCRUD", package: "Perfect-NIO"),
                 .product(name: "PerfectCRUD",    package: "Perfect-CRUD"),
                 .product(name: "PerfectMySQL",   package: "Perfect-MySQL"),
+                .product(name: "PerfectLogger",  package: "Perfect-Logger"),
             ]
         )
     ]
