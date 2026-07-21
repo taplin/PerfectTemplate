@@ -10,10 +10,10 @@ let package = Package(
         .executable(name: "PerfectTemplate", targets: ["App"])
     ],
     dependencies: [
-        .package(path: "../Perfect-NIO"),
-        .package(path: "../Perfect-CRUD"),
-        .package(path: "../Perfect-MySQL"),
-        .package(path: "../Perfect-Logger"),
+        .package(url: "https://github.com/taplin/Perfect-NIO.git", branch: "main"),
+        .package(url: "https://github.com/taplin/Perfect-CRUD.git", branch: "main"),
+        .package(url: "https://github.com/taplin/Perfect-MySQL.git", branch: "main"),
+        .package(url: "https://github.com/taplin/Perfect-Logger.git", branch: "main"),
     ],
     targets: [
         .executableTarget(
