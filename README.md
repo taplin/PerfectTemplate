@@ -1,25 +1,27 @@
 # PerfectTemplate
 
-A standalone example / reference application for the [Perfect-Resurrection](../) ecosystem. It's a small blog-style "Posts" CRUD web app that wires together **Perfect-NIO**, **Perfect-CRUD**, **Perfect-MySQL**, and **Perfect-Logger** end to end — JSON API, MySQL persistence, structured logging, and a static browser UI, all in one place.
+A reference application demonstrating this ecosystem end to end. It's a small blog-style "Posts"
+CRUD web app that wires together **Perfect-NIO**, **Perfect-CRUD**, **Perfect-MySQL**, and
+**Perfect-Logger** — JSON API, MySQL persistence, structured logging, and a static browser UI, all
+in one place. Nothing else here depends on this repo; it exists to demonstrate the four libraries
+working together and as a starting point for new apps built on them.
 
-Nothing else in the ecosystem depends on this repo. It exists purely to demonstrate the four libraries working together and to serve as a starting point for new apps built on them.
+The pre-Swift-6 version of this package is preserved on the [`legacy`](../../tree/legacy) branch.
 
 ## Requirements
 
 - **Swift tools version:** 6.2
-- **Platform:** macOS 26 (`.macOS(.v26)`) — no Linux or other platform target is currently declared
+- **Platform:** macOS 12+ (`.macOS(.v12)`) — no Linux or other platform target is currently declared
 - A reachable **MySQL** server (the app starts even if MySQL is unreachable, but database-backed routes will error until a connection is available)
 
 ## Dependencies
 
-All four are consumed as local path-dependencies on sibling repos in `Perfect-Resurrection`, not as pinned/remote packages — this app is developed in-tree alongside them:
-
-| Package | Path | Products used |
-|---|---|---|
-| Perfect-NIO | `../Perfect-NIO` | `PerfectNIO`, `PerfectNIOCRUD` |
-| Perfect-CRUD | `../Perfect-CRUD` | `PerfectCRUD` |
-| Perfect-MySQL | `../Perfect-MySQL` | `PerfectMySQL` |
-| Perfect-Logger | `../Perfect-Logger` | `PerfectLogger` |
+| Package | Products used |
+|---|---|
+| [Perfect-NIO](https://github.com/PerfectlySoft/Perfect-NIO) | `PerfectNIO`, `PerfectNIOCRUD` |
+| [Perfect-CRUD](https://github.com/PerfectlySoft/Perfect-CRUD) | `PerfectCRUD` |
+| [Perfect-MySQL](https://github.com/PerfectlySoft/Perfect-MySQL) | `PerfectMySQL` |
+| [Perfect-Logger](https://github.com/PerfectlySoft/Perfect-Logger) | `PerfectLogger` |
 
 ## What it does
 
